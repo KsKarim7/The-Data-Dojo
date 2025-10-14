@@ -2,6 +2,7 @@
 names = ['United States', 'Australia', 'Japan', 'India', 'Russia', 'Morocco', 'Egypt']
 # Import pandas as pd
 import pandas as pd
+import numpy as np
 
 dr =  [True, False, False, False, True, True, True]
 cpc = [809, 731, 588, 18, 200, 70, 45]
@@ -57,3 +58,30 @@ cars = pd.read_csv('cars.csv', index_col = 0)
 print(cars.loc['MOR', 'drives_right'])
 # Print sub-DataFrame
 print(cars.loc[['RU', 'MOR'], ['country', 'drives_right']])
+
+
+
+
+
+# Extract drives_right column as Series: dr
+dr = cars['drives_right'] 
+
+# Use dr to subset cars: sel
+sel = cars[dr]
+
+# Print sel
+print(sel)
+
+
+
+
+
+
+cpc = cars['cars_per_cap']
+between = np.logical_and(cpc > 10, cpc < 80)
+medium = cars[between]
+
+
+
+# Print medium
+print(medium)
